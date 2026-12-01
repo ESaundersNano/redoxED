@@ -1,6 +1,6 @@
 [project]
 name = "redoxED"
-version = "0.1.2"
+version = "0.1.3"
 description = "A Python package for electrochemical data analysis and visualisation."
 readme = "README.md"
 authors = [

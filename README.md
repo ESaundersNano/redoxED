@@ -18,24 +18,108 @@ A Python package for electrochemical data analysis and visualisation.
 
 ## Installation
 
-The simplest terminal installation is to simply run:
+Choose the method that matches how you want to manage your Python environment.
+
+#### Install with pip in a virtual environment
+
+Activate your virtual environment, then install the published package:
 
 ```console
 pip install redoxED
 ```
 
-Alternatively, to use an editable local repository, clone this repository, navigate to the directory with pyproject.toml in terminal and use:
+To install the local repository in editable mode instead, clone this repository, change to its root directory (the directory containing `pyproject.toml`), and run:
 
 ```console
 pip install -e .
 ```
 
+#### Install with uv in a virtual environment
+
+Activate your virtual environment, then use uv’s pip-compatible installer:
+
+```console
+uv pip install redoxED
+```
+
+To install a local checkout in editable mode, run this from the repository root:
+
+```console
+uv pip install -e .
+```
+
+These `uv pip install` commands install into the active virtual environment. They do not require you to have created a uv project.
+
+#### Add redoxED to a uv project
+
+A uv project manages its own virtual environment, usually in a `.venv` directory. For a new project, create one and add redoxED:
+
+```console
+uv init my-project
+cd my-project
+uv add redoxED
+```
+
+In an existing uv project, run `uv add redoxED` from that project’s directory. uv records the dependency in the project and installs it. `uv sync` installs dependencies already declared by the project; it does not add redoxED.
+
+### Running the notebooks
+
+The example notebooks are in the [`notebooks/`](https://github.com/ESaundersNano/redoxED/tree/main/notebooks) directory. You need a checkout of this repository to access them. Run the setup commands below from the repository root.
+
+#### With pip in a virtual environment
+
+Activate your virtual environment and install redoxED from the checkout, then install the development dependency group:
+
+```console
+pip install -e .
+pip install --group dev
+jupyter lab
+```
+
+`pip install --group dev` requires pip 25.1 or later. If your pip version does not support `--group`, install the group’s dependencies directly:
+
+```console
+pip install -e .
+pip install jupyterlab pyimpspec schemdraw sphinx
+jupyter lab
+```
+
+#### With uv
+
+To let uv create and manage the repository’s environment, run:
+
+```console
+uv sync --group dev
+uv run jupyter lab
+```
+
+To use an already activated virtual environment instead, run this from the repository root:
+
+```console
+uv sync --active --group dev
+jupyter lab
+```
+
+The sync commands install redoxED and the dependencies declared in this repository’s `dev` group. `uv sync --active` can remove packages from the active environment if they are not declared by the project.
+
+Open a notebook from the `notebooks/` directory in JupyterLab.
+
 ## About
 
 See [notebooks](https://github.com/ESaundersNano/redoxED/tree/main/notebooks) for demonstration of main features.
+Notebooks 1 through to 4 demonstrate data extraction and plotting for cycling data, polarisation curves, and EIS datasets. 
+Notebooks 5 and 6 demonstrate a workflow for EIS analysis, from validation to circuit and DRT fitting. 
 
 ### Echem Data Extraction
 Battery cycling data, EIS, and polarisation data can be loaded directly from raw potentiostat files or csv. Alternatively, the classes defined for each data type can be instanced directly. 
+
+### Integration with Validation and Circuit Fitting Packages
+redoxED can be used to extract data to feed into other electrochemical analysis packages and be used to subsequently plot the results. 
+
+Before EIS data is analysed by conventional circuit analysis or distribution of relaxation times analysis, it should be validated to show compliance with linear time-invariant behaviour. redoxED can be used alongside packages such as pyimpspec that perform Kramers-Kronig or Z-HIT validation. Validation is demonstrated with Z-HIT in notebook 5.
+
+Analysis by equivalent circuit fitting can also be performed by using other packages. Circuit fitting is again demonstrated with pyimpspec in notebook 5.
+
 
 ### DRT Analysis
 An open, transparent, and configurable implementation of distribution of relaxation times (DRT) analysis developed to support our work.
